@@ -1,0 +1,28 @@
+# Dependency vulnerability report
+
+**Source:** `{{ source }}`
+**Generated:** {{ generated }}
+
+{{ total_packages }} packages checked, {{ vulnerable_packages }} with known vulnerabilities ({{ total_vulns }} advisories).
+
+{% if counts %}
+| Severity | Advisories |
+|---|---|
+{% for severity, n in counts %}
+| {{ severity }} | {{ n }} |
+{% endfor %}
+{% endif %}
+
+{% if not findings %}
+No known vulnerabilities found.
+{% endif %}
+{% for f in findings %}
+## {{ f.package.name }} {{ f.package.version }} ({{ f.package.ecosystem }})
+
+| ID | Severity | Summary | Fixed in |
+|---|---|---|---|
+{% for v in f.vulns %}
+| [{{ v.id }}]({{ v.url }}) | {{ v.severity }} | {{ v.summary | replace("|", "\\|") }} | {{ v.fixed_in | join(", ") or "no fix yet" }} |
+{% endfor %}
+
+{% endfor %}
