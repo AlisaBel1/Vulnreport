@@ -7,3 +7,6 @@ dist/
 build/
 reports/
 *.patch
+report*.html
+report*.md
+*.docx
