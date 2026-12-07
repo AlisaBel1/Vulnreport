@@ -1,0 +1,34 @@
+# Dependency vulnerability report
+
+**Source:** `{{ source }}`
+**Generated:** {{ generated }}
+
+{{ total_packages }} packages checked, {{ vulnerable_packages }} with known vulnerabilities ({{ total_vulns }} advisories).
+{% if vulnerable_dev %}
+{{ vulnerable_dev }} of the vulnerable packages are dev-only: they run on the developer's machine or in CI, not in production.
+{% endif %}
+{% if skipped_dev %}
+{{ skipped_dev }} dev-only packages were skipped (`--skip-dev`).
+{% endif %}
+
+{% if counts %}
+| Severity | Advisories |
+|---|---|
+{% for severity, n in counts %}
+| {{ severity }} | {{ n }} |
+{% endfor %}
+{% endif %}
+
+{% if not findings %}
+No known vulnerabilities found.
+{% endif %}
+{% for f in findings %}
+## {{ f.package.name }} {{ f.package.version }} ({{ f.package.ecosystem }}{% if f.package.dev %}, dev only{% endif %})
+
+| ID | Severity | Summary | Fixed in |
+|---|---|---|---|
+{% for v in f.vulns %}
+| [{{ v.id }}]({{ v.url }}) | {{ v.severity }} | {{ v.summary | replace("|", "\\|") }} | {{ v.fixed_in | join(", ") or "no fix yet" }} |
+{% endfor %}
+
+{% endfor %}

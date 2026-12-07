@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulnerability report: {{ source }}</title>
+<style>
+  :root { --ink: #18181b; --muted: #5f5f68; --line: #e4e4e7; }
+  body { font: 15px/1.5 system-ui, sans-serif; color: var(--ink); max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  .summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+  .pill { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 32px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 500; }
+  h2 { font-size: 18px; margin: 0; }
+  .sev { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .CRITICAL { background: #fde2e1; color: #8a1c13; }
+  .HIGH     { background: #feecdc; color: #8a3a0a; }
+  .MODERATE { background: #fdf3dc; color: #7a5208; }
+  .LOW      { background: #e6f0fa; color: #1e4f80; }
+  .UNKNOWN  { background: #f0f0f2; color: #4a4a52; }
+  .dev { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+  a { color: #1e4f80; }
+</style>
+</head>
+<body>
+<h1>Dependency vulnerability report</h1>
+<p class="meta"><code>{{ source }}</code> · {{ generated }}</p>
+
+<div class="summary">
+  <span class="pill">{{ total_packages }} packages checked</span>
+  <span class="pill">{{ vulnerable_packages }} vulnerable</span>
+  {% if vulnerable_dev %}<span class="pill">{{ vulnerable_dev }} of them dev only</span>{% endif %}
+  {% if skipped_dev %}<span class="pill">{{ skipped_dev }} dev packages skipped</span>{% endif %}
+  {% for severity, n in counts %}
+  <span class="pill"><span class="sev {{ severity }}">{{ severity }}</span> {{ n }}</span>
+  {% endfor %}
+</div>
+
+{% if not findings %}
+<p>No known vulnerabilities found.</p>
+{% endif %}
+
+{% for f in findings %}
+<h2>{{ f.package.name }} <span class="meta">{{ f.package.version }} · {{ f.package.ecosystem }}</span>{% if f.package.dev %} <span class="dev">dev only</span>{% endif %}</h2>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Summary</th><th>Fixed in</th></tr></thead>
+  <tbody>
+  {% for v in f.vulns %}
+    <tr>
+      <td><a href="{{ v.url }}">{{ v.id }}</a>{% if v.aliases %}<br><small>{{ v.aliases | join(", ") }}</small>{% endif %}</td>
+      <td><span class="sev {{ v.severity }}">{{ v.severity }}</span></td>
+      <td>{{ v.summary }}</td>
+      <td>{{ v.fixed_in | join(", ") or "no fix yet" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+</body>
+</html>
