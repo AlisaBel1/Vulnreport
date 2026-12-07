@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulnreport"
+version = "0.1.0"
+description = "Check a project's dependencies against OSV and write a report"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Alisa Biliavska" }]
+dependencies = ["requests>=2.31", "jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+vulnreport = "vulnreport.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vulnreport*"]
+
+[tool.setuptools.package-data]
+vulnreport = ["templates/*.j2"]
+
+[tool.ruff]
+line-length = 100

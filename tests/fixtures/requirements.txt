@@ -1,0 +1,7 @@
+# pinned ones get checked
+requests==2.19.0
+Jinja2==3.1.2  # comment after
+uvicorn[standard]==0.30.0
+# these can't be checked without resolving
+flask>=2.0
+-r other.txt
